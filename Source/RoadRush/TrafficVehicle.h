@@ -78,9 +78,6 @@ protected:
 	virtual void BeginPlay() override;
 
 private:
-	/** Centre-line X offset for this vehicle's lane. */
-	float LaneCentreOffset = 0.f;
-
 	/** Keep track of the player for despawn checks. */
 	APawn* PlayerPawn = nullptr;
 

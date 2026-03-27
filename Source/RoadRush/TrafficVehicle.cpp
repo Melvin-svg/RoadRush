@@ -22,9 +22,6 @@ void ATrafficVehicle::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// Calculate the lateral lane-centre offset (road centre is Y = 0)
-	LaneCentreOffset = (LaneIndex * LaneWidth) - (LaneWidth * 0.5f);
-
 	PlayerPawn = UGameplayStatics::GetPlayerPawn(GetWorld(), 0);
 
 	if (HealthComp)
@@ -43,8 +40,9 @@ void ATrafficVehicle::Tick(float DeltaTime)
 	// Despawn when too far behind the player
 	if (PlayerPawn)
 	{
-		const float DistToPlayer = FVector::Dist(GetActorLocation(), PlayerPawn->GetActorLocation());
-		if (DistToPlayer > DespawnDistance)
+		// Check if the vehicle is behind the player along the forward (X) axis
+		const float DistanceBehindPlayer = PlayerPawn->GetActorLocation().X - GetActorLocation().X;
+		if (DistanceBehindPlayer > DespawnDistance)
 		{
 			Destroy();
 		}

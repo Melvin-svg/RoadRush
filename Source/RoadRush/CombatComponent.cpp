@@ -55,7 +55,7 @@ void UCombatComponent::PerformAttack(EAttackSide Side, EAttackType AttackType, f
 	const float   SideMultiplier = (Side == EAttackSide::Right) ? 1.f : -1.f;
 
 	// Offset the trace origin slightly to the side so we don't hit ourselves
-	const FVector TraceStart = OwnerLocation + OwnerRight * (SideMultiplier * 60.f);
+	const FVector TraceStart = OwnerLocation + OwnerRight * (SideMultiplier * AttackLateralOffset);
 	const FVector TraceEnd   = TraceStart    + OwnerRight * (SideMultiplier * Reach);
 
 	// Sphere sweep to find overlapping actors

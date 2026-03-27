@@ -230,9 +230,8 @@ void ABikePawn::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other,
 
 	// Only trigger a crash above a velocity threshold to avoid minor scrapes
 	const float ImpactSpeed = NormalImpulse.Size();
-	const float CrashThreshold = 500.f;
 
-	if (!bIsCrashed && ImpactSpeed > CrashThreshold)
+	if (!bIsCrashed && ImpactSpeed > CrashImpactThreshold)
 	{
 		bIsCrashed = true;
 		UE_LOG(LogTemp, Warning, TEXT("BikePawn: Crash detected! Impact speed: %.1f"), ImpactSpeed);
@@ -240,7 +239,7 @@ void ABikePawn::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other,
 		// Apply crash damage proportional to impact speed
 		if (HealthComp)
 		{
-			const float CrashDamage = FMath::Clamp((ImpactSpeed - CrashThreshold) * 0.05f, 5.f, 50.f);
+			const float CrashDamage = FMath::Clamp((ImpactSpeed - CrashImpactThreshold) * CrashDamageMultiplier, MinCrashDamage, MaxCrashDamage);
 			HealthComp->ApplyDamage(CrashDamage);
 		}
 

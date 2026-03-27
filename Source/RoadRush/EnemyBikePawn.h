@@ -28,6 +28,10 @@ public:
 
 	// ─── AI Config ───────────────────────────────────────────────────────────
 
+	/** Probability (0-1) that the AI will choose to kick instead of punch when attacking. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|AI", meta = (ClampMin = "0.0", ClampMax = "1.0"))
+	float KickAttackChance = 0.5f;
+
 	/** Distance at which the enemy will start a melee attack. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|AI")
 	float AttackRange = 200.f;

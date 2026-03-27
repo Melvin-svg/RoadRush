@@ -55,7 +55,8 @@ float AGameHUD::GetSpeedKph() const
 {
 	if (!PlayerBike) return 0.f;
 	// CurrentSpeed is in cm/s; convert to km/h: * 0.036
-	return PlayerBike->CurrentSpeed * 0.036f;
+	constexpr float CM_S_TO_KM_H = 0.036f;
+	return PlayerBike->CurrentSpeed * CM_S_TO_KM_H;
 }
 
 float AGameHUD::GetHealthPercent() const

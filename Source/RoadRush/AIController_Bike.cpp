@@ -121,7 +121,13 @@ float AAIController_Bike::ComputeObstacleAvoidanceSteer() const
 
 	if (bHitRight && !bHitLeft)  return -1.f; // Steer left
 	if (bHitLeft  && !bHitRight) return  1.f; // Steer right
-	if (bHitCentre)              return FMath::RandBool() ? 1.f : -1.f; // Random dodge
+	if (bHitCentre)
+	{
+		if (!bHitRight && bHitLeft) return 1.f;  // Dodge right if clear
+		if (!bHitLeft && bHitRight) return -1.f; // Dodge left if clear
+		// If both sides are blocked, maybe brake or take other evasive action.
+		return FMath::RandBool() ? 1.f : -1.f; // Fallback to random dodge
+	}
 	return 0.f;
 }
 

@@ -87,6 +87,20 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|Movement")
 	float LeanSpeed = 8.f;
 
+	// ─── Crash Config ────────────────────────────────────────────────────────
+
+	UPROPERTY(EditAnywhere, Category = "RoadRush|Crash")
+	float CrashImpactThreshold = 500.f;
+
+	UPROPERTY(EditAnywhere, Category = "RoadRush|Crash")
+	float CrashDamageMultiplier = 0.05f;
+
+	UPROPERTY(EditAnywhere, Category = "RoadRush|Crash")
+	float MinCrashDamage = 5.f;
+
+	UPROPERTY(EditAnywhere, Category = "RoadRush|Crash")
+	float MaxCrashDamage = 50.f;
+
 	// ─── Enhanced Input ──────────────────────────────────────────────────────
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "RoadRush|Input")

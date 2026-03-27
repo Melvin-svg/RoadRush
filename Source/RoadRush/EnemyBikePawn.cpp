@@ -35,13 +35,13 @@ void AEnemyBikePawn::AttackTarget(AActor* Target)
 
 	const EAttackSide Side = (Dot >= 0.f) ? EAttackSide::Right : EAttackSide::Left;
 
-	// Randomly choose punch or kick based on aggression
-	if (FMath::FRand() < 0.5f)
+	// Randomly choose punch or kick based on config
+	if (FMath::FRand() < KickAttackChance)
 	{
-		CombatComp->PerformPunch(Side);
+		CombatComp->PerformKick(Side);
 	}
 	else
 	{
-		CombatComp->PerformKick(Side);
+		CombatComp->PerformPunch(Side);
 	}
 }

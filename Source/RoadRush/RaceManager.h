@@ -67,6 +67,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|Traffic")
 	int32 MaxTrafficVehicles = 8;
 
+	/** Time in seconds between traffic spawns */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|Traffic", meta = (ClampMin = "0.1"))
+	float TrafficSpawnInterval = 2.f;
+
 	/** Number of enemy bikes to spawn at race start. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|Race")
 	int32 EnemyBikeCount = 4;
@@ -111,7 +115,6 @@ private:
 	ABikePawn* PlayerBike = nullptr;
 
 	float TrafficSpawnTimer = 0.f;
-	float TrafficSpawnInterval = 2.f;  // Seconds between traffic spawns
 
 	/** Cached player position for detecting changes without broadcasting every tick. */
 	int32 LastPlayerPosition = -1;

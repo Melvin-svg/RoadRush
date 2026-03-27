@@ -68,6 +68,10 @@ public:
 
 	// ─── Config ──────────────────────────────────────────────────────────────
 
+	/** Lateral offset from the bike's center to start the attack trace (cm). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|Combat")
+	float AttackLateralOffset = 60.f;
+
 	/** Damage dealt by a punch. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "RoadRush|Combat", meta = (ClampMin = "1.0"))
 	float PunchDamage = 20.f;

@@ -84,7 +84,7 @@ void ARaceManager::SpawnTrafficVehicle()
 	// Spawn ahead of the player
 	FVector SpawnLocation = PlayerBike->GetActorLocation()
 	                      + PlayerBike->GetActorForwardVector() * TrafficSpawnDistance;
-	SpawnLocation.Y       = (Lane * LaneWidth) - (LaneWidth * (LaneCount * 0.5f));
+	SpawnLocation.Y       = (Lane - (LaneCount - 1) * 0.5f) * LaneWidth;
 	SpawnLocation.Z       = PlayerBike->GetActorLocation().Z;
 
 	FActorSpawnParameters Params;
